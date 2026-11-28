@@ -56,9 +56,8 @@ def login_user(request):
 
 @csrf_exempt
 def logout_user(request):
-    username = request.user.username if request.user.is_authenticated else ""
     logout(request)
-    return JsonResponse({"userName": username, "status": "Logged out"})
+    return JsonResponse({"userName": "", "status": "Logged out"})
 
 
 @csrf_exempt
