@@ -14,6 +14,7 @@ def _dealer_dict(d):
     return {
         "id": d.id,
         "full_name": d.full_name,
+        "short_name": d.full_name.split()[0],
         "address": d.address,
         "city": d.city,
         "state": d.state,
