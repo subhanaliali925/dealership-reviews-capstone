@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Review Dealer</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; }
+    nav { background: #222; padding: 12px 24px; }
+    nav a { color: #fff; margin-right: 16px; text-decoration: none; }
+    main { padding: 24px; max-width: 640px; }
+    label { display: block; margin-top: 12px; }
+    select, textarea { width: 100%; padding: 6px; }
+    .error { color: #b00020; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/djangoapp/review_dealer">Review Dealer</a>
+    <span style="color:#fff">Logged in as {{ user.username }}</span>
+    <a href="/djangoapp/logout">Logout</a>
+  </nav>
+  <main>
+    <h1>Post a Review</h1>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <form method="post" action="/djangoapp/review_dealer">
+      {% csrf_token %}
+      <label>Dealer
+        <select name="dealer_id">
+          {% for d in dealers %}<option value="{{ d.id }}">{{ d.full_name }} ({{ d.state }})</option>{% endfor %}
+        </select>
+      </label>
+      <label>Review
+        <textarea name="review" rows="5" placeholder="Apna review likhen"></textarea>
+      </label>
+      <label><input type="checkbox" name="purchase"> I purchased a car from this dealer</label>
+      <p><button type="submit">Submit Review</button></p>
+    </form>
+  </main>
+</body>
+</html>

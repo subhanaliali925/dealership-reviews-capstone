@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% if dealer %}{{ dealer.full_name }}{% else %}Dealer not found{% endif %}</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; }
+    nav { background: #222; padding: 12px 24px; }
+    nav a { color: #fff; margin-right: 16px; text-decoration: none; }
+    main { padding: 24px; }
+    .review { border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/">Home</a>
+    {% if user.is_authenticated %}<a href="/djangoapp/review_dealer">Review Dealer</a>{% endif %}
+  </nav>
+  <main>
+    {% if dealer %}
+    <h1>{{ dealer.full_name }}</h1>
+    <p><strong>Address:</strong> {{ dealer.address }}, {{ dealer.city }}, {{ dealer.state }} {{ dealer.zip }}</p>
+    <h2>Reviews</h2>
+    {% for r in reviews %}
+    <div class="review">
+      <strong>{{ r.name }}</strong> ({{ r.sentiment }}){% if r.purchase %} - Purchased{% endif %}
+      <p>{{ r.review }}</p>
+    </div>
+    {% empty %}
+    <p>No reviews yet.</p>
+    {% endfor %}
+    {% else %}
+    <p>Dealer not found.</p>
+    {% endif %}
+  </main>
+</body>
+</html>

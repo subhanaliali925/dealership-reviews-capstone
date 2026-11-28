@@ -21,6 +21,7 @@
     <a href="/contact">Contact Us</a>
     <a href="/admin/">Admin</a>
     {% if user.is_authenticated %}
+      <a href="/djangoapp/review_dealer">Review Dealer</a>
       <span style="color:#fff">Logged in as {{ user.username }}</span>
       <a href="/djangoapp/logout">Logout</a>
     {% else %}
@@ -29,9 +30,9 @@
     {% endif %}
   </nav>
   <main>
-    <h1>Dealerships</h1>
+    <h1>Dealerships{% if selected_state %} in {{ selected_state }}{% endif %}</h1>
     <p>Filter by state:
-      {% for s in states %}<a href="?state={{ s }}">{{ s }}</a> {% endfor %}
+      {% for s in states %}<a href="/?state={{ s }}">{{ s }}</a> {% endfor %}
       | <a href="/">All</a>
     </p>
     <table>
@@ -39,7 +40,7 @@
       {% for d in dealers %}
       <tr>
         <td>{{ d.id }}</td>
-        <td><a href="/djangoapp/dealer/{{ d.id }}">{{ d.full_name }}</a></td>
+        <td><a href="/djangoapp/dealer_page/{{ d.id }}">{{ d.full_name }}</a></td>
         <td>{{ d.city }}</td>
         <td>{{ d.state }}</td>
         <td>{{ d.address }}</td>

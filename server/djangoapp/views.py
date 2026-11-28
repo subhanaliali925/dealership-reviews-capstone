@@ -3,7 +3,7 @@ import json
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
 from django.http import JsonResponse
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_GET, require_POST
 
@@ -86,8 +86,39 @@ def register_user(request):
 @require_GET
 def home(request):
     dealers = Dealer.objects.all().order_by("id")
+    state = request.GET.get("state")
+    if state:
+        dealers = dealers.filter(state=state)
     states = sorted(set(Dealer.objects.values_list("state", flat=True)))
-    return render(request, "index.html", {"dealers": dealers, "states": states})
+    return render(request, "index.html", {"dealers": dealers, "states": states, "selected_state": state})
+
+
+def dealer_page(request, dealer_id):
+    dealer = Dealer.objects.filter(id=dealer_id).first()
+    if dealer is None:
+        return render(request, "dealer_page.html", {"dealer": None, "reviews": []}, status=404)
+    reviews = DealerReview.objects.filter(dealer=dealer).order_by("id")
+    return render(request, "dealer_page.html", {"dealer": dealer, "reviews": reviews})
+
+
+def review_dealer(request):
+    if not request.user.is_authenticated:
+        return redirect(f"/djangoapp/login?next=/djangoapp/review_dealer")
+    dealers = Dealer.objects.all().order_by("id")
+    if request.method == "POST":
+        dealer = Dealer.objects.filter(id=request.POST.get("dealer_id")).first()
+        text = (request.POST.get("review") or "").strip()
+        if dealer is None or not text:
+            return render(request, "review_dealer.html", {"dealers": dealers, "error": "Dealer aur review text dono zaroori hain."}, status=400)
+        DealerReview.objects.create(
+            dealer=dealer,
+            name=request.user.username,
+            review=text,
+            purchase=request.POST.get("purchase") == "on",
+            sentiment=analyze_sentiment(text),
+        )
+        return redirect(f"/djangoapp/dealer_page/{dealer.id}")
+    return render(request, "review_dealer.html", {"dealers": dealers})
 
 
 @require_GET
