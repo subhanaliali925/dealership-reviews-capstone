@@ -1,0 +1,10 @@
+body { font-family: Arial, sans-serif; margin: 0; color: #222; }
+nav { background: #222; padding: 12px 24px; }
+nav a { color: #fff; margin-right: 16px; text-decoration: none; }
+nav a.active { text-decoration: underline; }
+main, .page { padding: 24px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+.team { display: flex; gap: 24px; flex-wrap: wrap; }
+.member { width: 220px; border: 1px solid #ddd; padding: 12px; border-radius: 6px; }
+.member img { width: 100%; border-radius: 4px; }

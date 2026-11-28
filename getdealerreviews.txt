@@ -1,0 +1,2 @@
+$ curl -s http://127.0.0.1:8000/djangoapp/dealer_reviews/1
+{"dealer_id": 1, "reviews": [{"id": 1, "dealership": 1, "name": "Ali", "review": "Fantastic services and friendly staff", "purchase": true, "sentiment": "positive"}, {"id": 2, "dealership": 1, "name": "Sara", "review": "Slow service, disappointed", "purchase": false, "sentiment": "negative"}]}

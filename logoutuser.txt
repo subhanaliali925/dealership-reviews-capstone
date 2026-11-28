@@ -1,0 +1,2 @@
+$ curl -s -b /tmp/cj http://127.0.0.1:8000/djangoapp/logout
+{"userName": "testuser", "status": "Logged out"}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign-up - Dealership Reviews</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/about">About Us</a>
+    <a href="/contact">Contact Us</a>
+    <a href="/register" class="active">Sign Up</a>
+  </nav>
+  <div class="page">
+    <h1>Sign-up</h1>
+    <form id="reg">
+      <label>Username <input name="userName" required></label><br>
+      <label>First Name <input name="firstName"></label><br>
+      <label>Last Name <input name="lastName"></label><br>
+      <label>Email <input name="email" type="email"></label><br>
+      <label>Password <input name="password" type="password" required></label><br>
+      <button type="submit">Register</button>
+    </form>
+    <p id="msg"></p>
+  </div>
+  <script>
+    document.getElementById("reg").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const body = Object.fromEntries(new FormData(e.target).entries());
+      const res = await fetch("/djangoapp/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const data = await res.json();
+      document.getElementById("msg").textContent =
+        res.ok ? "Welcome, " + data.userName : (data.error || "Registration failed");
+    });
+  </script>
+</body>
+</html>

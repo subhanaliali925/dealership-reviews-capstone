@@ -1,0 +1,2 @@
+$ curl -s http://127.0.0.1:8000/djangoapp/get_cars
+{"CarMakes": [{"id": 1, "name": "Toyota", "models": [{"name": "Corolla", "type": "SEDAN", "year": 2023}, {"name": "RAV4", "type": "SUV", "year": 2023}]}, {"id": 2, "name": "Ford", "models": [{"name": "F-150", "type": "TRUCK", "year": 2023}]}]}

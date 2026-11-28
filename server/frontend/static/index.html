@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dealership Reviews</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; }
+    nav { background: #222; padding: 12px 24px; }
+    nav a { color: #fff; margin-right: 16px; text-decoration: none; }
+    nav a.active { text-decoration: underline; }
+    main { padding: 24px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/" class="active">Home</a>
+    <a href="/about">About Us</a>
+    <a href="/contact">Contact Us</a>
+    <a href="/admin/">Admin</a>
+    {% if user.is_authenticated %}
+      <span style="color:#fff">Logged in as {{ user.username }}</span>
+      <a href="/djangoapp/logout">Logout</a>
+    {% else %}
+      <a href="/djangoapp/login">Login</a>
+      <a href="/register">Sign Up</a>
+    {% endif %}
+  </nav>
+  <main>
+    <h1>Dealerships</h1>
+    <p>Filter by state:
+      {% for s in states %}<a href="?state={{ s }}">{{ s }}</a> {% endfor %}
+      | <a href="/">All</a>
+    </p>
+    <table>
+      <tr><th>ID</th><th>Dealer</th><th>City</th><th>State</th><th>Address</th></tr>
+      {% for d in dealers %}
+      <tr>
+        <td>{{ d.id }}</td>
+        <td><a href="/djangoapp/dealer/{{ d.id }}">{{ d.full_name }}</a></td>
+        <td>{{ d.city }}</td>
+        <td>{{ d.state }}</td>
+        <td>{{ d.address }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </main>
+</body>
+</html>
